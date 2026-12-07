@@ -130,6 +130,20 @@ GET /api/abandoned-cart/{id}
 #### Method:
 - **GET**: Retrieve details of a specific abandoned cart.
 
+### Cart removals
+
+Middleware that supports the removal feed can read deleted cart IDs using
+`POST /api/_action/mailcampaigns/abandoned-cart-removals` with the existing
+`abandoned_cart:read` permission. Send the sales channel ID as
+`salesChannelId` and the last returned `cursor` as query parameters. The
+first request can omit the cursor. Save the returned cursor after processing the
+IDs, and fetch another page immediately when `hasMore` is true. When
+`reset` is true, reconcile the local carts before relying on the feed again.
+
+The existing `/api/abandoned-cart` and `/api/search/abandoned-cart`
+endpoints continue to serve older middleware. Recent removals are available
+for seven days, so the middleware also periodically reconciles the full list.
+
 ## 📡 Events
 
 The plugin dispatches several events that you can listen to in your custom code:
