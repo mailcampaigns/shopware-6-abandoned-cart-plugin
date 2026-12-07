@@ -30,7 +30,7 @@ Use this data to send automated cart recovery reminders to increase your convers
 | Shopware Version | Plugin Version | Download |
 |------------------|----------------|----------|
 | 6.4              | 1.7.1          | [🔗 View Release](https://github.com/mailcampaigns/shopware-6-abandoned-cart-plugin/releases/tag/1.7.1) |
-| 6.5, 6.6, 6.7    | 3.0.11         | [🔗 View Release](https://github.com/mailcampaigns/shopware-6-abandoned-cart-plugin/releases/tag/3.0.11) |
+| 6.5, 6.6, 6.7    | 3.0.12         | [🔗 View Release](https://github.com/mailcampaigns/shopware-6-abandoned-cart-plugin/releases/tag/3.0.12) |
 
 ---
 
@@ -129,6 +129,20 @@ GET /api/abandoned-cart/{id}
 
 #### Method:
 - **GET**: Retrieve details of a specific abandoned cart.
+
+### Cart removals
+
+Middleware that supports the removal feed can read deleted cart IDs using
+`POST /api/_action/mailcampaigns/abandoned-cart-removals` with the existing
+`abandoned_cart:read` permission. Send the sales channel ID as
+`salesChannelId` and the last returned `cursor` as query parameters. The
+first request can omit the cursor. Save the returned cursor after processing the
+IDs, and fetch another page immediately when `hasMore` is true. When
+`reset` is true, reconcile the local carts before relying on the feed again.
+
+The existing `/api/abandoned-cart` and `/api/search/abandoned-cart`
+endpoints continue to serve older middleware. Recent removals are available
+for seven days, so the middleware also periodically reconciles the full list.
 
 ## 📡 Events
 

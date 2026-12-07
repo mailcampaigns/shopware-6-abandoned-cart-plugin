@@ -86,5 +86,14 @@
             <argument type="service" id="Shopware\Core\Checkout\Cart\CartPersister"/>
             <tag name="kernel.event_subscriber"/>
         </service>
+        <service id="MailCampaigns\AbandonedCart\Core\Checkout\AbandonedCart\AbandonedCartRemovalFeed">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="logger"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="MailCampaigns\AbandonedCart\Controller\AbandonedCartRemovalController" public="true">
+            <argument type="service" id="MailCampaigns\AbandonedCart\Core\Checkout\AbandonedCart\AbandonedCartRemovalFeed"/>
+        </service>
     </services>
 </container>

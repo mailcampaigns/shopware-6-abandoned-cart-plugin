@@ -1,0 +1,7 @@
+api.action.mailcampaigns.abandoned_cart_removals:
+  path: /api/_action/mailcampaigns/abandoned-cart-removals
+  controller: 'MailCampaigns\AbandonedCart\Controller\AbandonedCartRemovalController::read'
+  methods: [POST]
+  defaults:
+    _routeScope: ['api']
+    _acl: ['abandoned_cart:read']

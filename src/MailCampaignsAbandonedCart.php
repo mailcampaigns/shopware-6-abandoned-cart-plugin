@@ -30,6 +30,8 @@ class MailCampaignsAbandonedCart extends Plugin
         $container = $this->container;
         $connection = $container->get(Connection::class);
 
+        $connection->executeStatement('DROP TABLE IF EXISTS mailcampaigns_abandoned_cart_removal');
+        $connection->executeStatement('DROP TABLE IF EXISTS mailcampaigns_abandoned_cart_removal_state');
         $migration = new Migration1725548117CreateAbandonedCartTable();
         $migration->updateDestructive($connection);
     }
